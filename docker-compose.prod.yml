@@ -5,6 +5,8 @@ services:
       target: prod
     environment:
       NODE_ENV: production
+    env_file:
+      - .env.prod
   app:
     image: moonbase/server:prod
     build:
