@@ -81,10 +81,16 @@ const dev = async (db: Kysely<DB>): Promise<void> => {
 };
 
 const prod = async (db: Kysely<DB>): Promise<void> => {
+  const initialPassword = process.env.ADMIN_INITIAL_PASSWORD;
+
+  if (!initialPassword) {
+    throw new Error('ADMIN_INITIAL_PASSWORD is required to create the admin account');
+  }
+
   const adminRoleId = await seedRolesAndPermissions(db);
 
   const adminEmail = 'admin@moonbasestudio.pl';
-  const hashedPassword = await bcrypt.hash('StartoweHaslo123!', 10);
+  const hashedPassword = await bcrypt.hash(initialPassword, 10);
 
   await db
     .insertInto('users')
