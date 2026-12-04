@@ -62,7 +62,7 @@ async function seedRolesAndPermissions(db: Kysely<DB>) {
 const dev = async (db: Kysely<DB>): Promise<void> => {
   const adminRoleId = await seedRolesAndPermissions(db);
 
-  const adminEmail = 'admin@moonbase-systems.com';
+  const adminEmail = 'admin@moonbasestudio.pl';
   const hashedPassword = await bcrypt.hash('Admin123!', 10);
 
   await db
@@ -83,7 +83,7 @@ const dev = async (db: Kysely<DB>): Promise<void> => {
 const prod = async (db: Kysely<DB>): Promise<void> => {
   const adminRoleId = await seedRolesAndPermissions(db);
 
-  const adminEmail = 'admin@moonbase-systems.com';
+  const adminEmail = 'admin@moonbasestudio.pl';
   const hashedPassword = await bcrypt.hash('StartoweHaslo123!', 10);
 
   await db

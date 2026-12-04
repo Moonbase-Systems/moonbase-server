@@ -2,7 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEmail, IsInt, IsOptional, IsPositive, IsString, MaxLength, MinLength } from 'class-validator';
 
 export class CreateAdminUserDto {
-  @ApiProperty({ example: 'john.doe@moonbase-systems.com' })
+  @ApiProperty({ example: 'john.doe@moonbasestudio.pl' })
   @IsEmail()
   email!: string;
 
